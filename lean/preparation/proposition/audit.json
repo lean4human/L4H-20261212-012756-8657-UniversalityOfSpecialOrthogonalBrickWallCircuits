@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Any differing nonselected bit gives zero. At angle zero the diagonal entries are one and both off-diagonal entries vanish.",
+      "clause": "y-rotation",
+      "conclusion": "This is the displayed two by two real Y rotation tensored with identity on the untouched wires.",
+      "definitions": "For equal selected bits the entry is cosine. For unequal bits the input column bit one gives negative sine, and input column bit zero gives positive sine.",
+      "dependencies": "This uses the real sine and cosine of a half-angle and the computational bit string basis used throughout the frozen proposition.",
+      "hypotheses": "The selected wire is a finite index of the circuit. The untouched bits must match for a nonzero entry.",
+      "nonvacuity": "Each template has at least one wire, and each wire supports both bit values and admits arbitrary real angles.",
+      "quantifiers": "The entry rule applies to every pair of basis bit strings and to every real angle on a selected wire.",
+      "scope_and_credit": "The single-wire gate is the real Y rotation specified in the paper on page eleven in Appendix A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Off-diagonal entries vanish. The three input combinations with at least one selected bit zero have sign positive one.",
+      "clause": "controlled-z",
+      "conclusion": "The entry function acts on each basis vector by the stipulated phase for the controlled Z gate.",
+      "definitions": "A diagonal entry is negative one exactly when both selected bits are one. The other diagonal entries are one.",
+      "dependencies": "The gate uses equality of bit strings and multiplication by real scalars. It consumes no angle in the fold.",
+      "hypotheses": "The chosen wires in Table Three are distinct and lie among the available finite wire indices.",
+      "nonvacuity": "The available bit strings realize all four assignments to each selected pair, including both bits one.",
+      "quantifiers": "Every row and column is tested for equality, and each equal pair is tested at both selected wires.",
+      "scope_and_credit": "This is the fixed controlled Z entangler drawn by the authors in Section Two and Table Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rotations within a full brick occur on distinct wires and commute. The listed remainder is appended verbatim, preserving each incomplete brick.",
+      "clause": "brick-and-execution-order",
+      "conclusion": "Starting at the identity, the fold multiplies each newly applied matrix on the left and gives the specified circuit product.",
+      "definitions": "A full brick expands to controlled Z followed by a rotation on the first wire and a rotation on the second wire.",
+      "dependencies": "The fold uses the specified real gate matrices. A rotation consumes the first available angle, and a controlled Z leaves the remaining list unchanged.",
+      "hypotheses": "The circuit uses column vectors and lists gates in execution order from the opening layer through the remainder.",
+      "nonvacuity": "The initial wire enumeration and all repeated and remainder gate lists are finite and fixed for the three concrete instances.",
+      "quantifiers": "Each wire occurs once in the opening layer. Each listed pair is expanded in every copy of the full layer.",
+      "scope_and_credit": "The sequence is read from Table Three using the authors’ footnote two on page two about circuit and product order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final controlled Z acts on wires zero and one, followed by a rotation on wire zero. The last brick stops there.",
+      "clause": "table-three-three-qubits",
+      "conclusion": "The three initial rotations, twenty-four repeated rotations, and one final rotation give twenty-eight angles and thirteen controlled Z gates.",
+      "definitions": "The full layer uses pairs zero and one, then one and two. Six complete copies follow the three initial rotations.",
+      "dependencies": "The fixed indices fit the three-wire finite type. The reachability definition supplies the same matrix fold as the common brick clause.",
+      "hypotheses": "The eight-dimensional real target meets the transpose and determinant conditions in the shared reachability definition.",
+      "nonvacuity": "There are exactly twenty-eight rotation occurrences, equal to the required list length, and the identity is an admissible target.",
+      "quantifiers": "The first conjunct fixes three wires and requires every special orthogonal target of size eight to be reached.",
+      "scope_and_credit": "The first column of Table Three on page twelve gives this exact template and the two gate counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final remainder is precisely one full brick on wires zero and one with both of its rotations present.",
+      "clause": "table-three-four-qubits",
+      "conclusion": "Four initial rotations, one hundred fourteen repeated rotations and two remainder rotations give one hundred twenty angles and fifty-eight controlled Z gates.",
+      "definitions": "The full layer uses pairs zero and one, two and three, then one and two, with nineteen copies after the opening rotations.",
+      "dependencies": "The pair and remainder entries use the common gate definitions and the execution-order fold on the four-wire index type.",
+      "hypotheses": "The real target is indexed by four-bit strings and satisfies the shared transpose and determinant requirements.",
+      "nonvacuity": "The angle list length matches all one hundred twenty rotational occurrences, and the sixteen-dimensional identity meets the target conditions.",
+      "quantifiers": "The second conjunct fixes four wires and requires every special orthogonal target of size sixteen to be reached.",
+      "scope_and_credit": "This is the middle column of the authors’ Table Three on page twelve, including its final full brick.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "After a full brick on zero and one, a controlled Z acts on two and three and only wire two gets a final rotation.",
+      "clause": "table-three-five-qubits",
+      "conclusion": "Five initial rotations, four hundred eighty-eight repeated rotations, and three final rotations give four hundred ninety-six angles and two hundred forty-six controlled Z gates.",
+      "definitions": "The full layer uses pairs zero and one, two and three, one and two, then three and four. It is repeated sixty-one times.",
+      "dependencies": "The shared construction concatenates the initial rotations, the sixty-one full layers, and the specified final five gates.",
+      "hypotheses": "The real target is indexed by five-bit strings and satisfies the same orthogonality and determinant conditions.",
+      "nonvacuity": "Each listed wire exists, the angle count equals the required list length, and the thirty-two-dimensional identity is an admissible target.",
+      "quantifiers": "The third conjunct fixes five wires and requires every special orthogonal target of size thirty-two to be reached.",
+      "scope_and_credit": "The right column of the authors’ Table Three on page twelve fixes this layer and the partial second remainder brick.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The determinant condition excludes the orthogonal component of determinant negative one. No regularity condition is imposed on a target.",
+      "clause": "special-orthogonal-targets",
+      "conclusion": "The implications restrict the required synthesis to exactly the real special orthogonal matrices in each of the three dimensions.",
+      "definitions": "The bit string basis has the required power of two size. Transpose times the target denotes its column Gram matrix.",
+      "dependencies": "The Mathlib operations are real matrix transpose, matrix multiplication, identity, and determinant on a finite square index type.",
+      "hypotheses": "That product must be the identity and the determinant must be positive one. Together these are special orthogonal membership.",
+      "nonvacuity": "The identity has orthonormal columns and determinant one in all three matrix sizes.",
+      "quantifiers": "The Lean universal quantifier ranges over every real matrix on the bit string basis, subject to the two displayed conditions.",
+      "scope_and_credit": "The target group is the real subgroup singled out immediately after Equation Four and in the caption of Table Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The stated lengths exhaust the rotations exactly, so the default angle in the list fold is never used along these three gate sequences.",
+      "clause": "exact-surjectivity",
+      "conclusion": "The product computed from the chosen angles must equal the target exactly in each of the three separate conjuncts.",
+      "definitions": "The list is the flat angle vector in execution order, with independent entries and length equal to the count of single-wire rotations.",
+      "dependencies": "The angle domain may be represented by real lists because each real Y rotation is periodic with period four times pi. A torus of these periods has the same image.",
+      "hypotheses": "The only target restrictions are real special orthogonal membership. The fixed gate sequences and their lengths are part of the proposition.",
+      "nonvacuity": "Both an identity target and choices of real angle lists exist. Their existence leaves the universal exact matrix equality as a substantive obligation.",
+      "quantifiers": "Each concrete circuit is fixed before quantifying targets. For every admitted target there must exist a list of real angles that can depend on it.",
+      "scope_and_credit": "The claim formalizes the universality conjectured by the three paper authors. The Appendix A rank tests and finite compilation runs provide numerical evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5d0eec0331e63217ae319a48aa72969081fff39d5660d3b41f49f15678a6992e",
+  "repository": "lean4human/L4H-20261212-012756-8657-UniversalityOfSpecialOrthogonalBrickWallCircuits",
+  "reviewer_operation": "site-review-K35YokqnhrOlyKO8f7Cag4WZ9qNo8jjbDgYrqnTl5h8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Two explicitly conjectures universality of the real restriction, Section Six repeats the conjecture for the respective group, and Table Three and Appendix A fix the gates, order, and counts at all three stated sizes. The clauses cover the gates, sequence, individual templates, exact group hypotheses, and the universal-target and existential-angle conclusion.",
+  "source_digest": "5d63bf42863930691331142092123d579db2e21cab29f3c31c3cdc6ab1dc5763",
+  "target_id": "proposition"
+}
