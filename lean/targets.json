@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-012756-8657-UniversalityOfSpecialOrthogonalBrickWallCircuits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $B_{a,b}$ be the brick obtained by applying $C_{a,b}$ and then a rotation on each of wires $a$ and $b$. In every circuit, first apply one rotation to each wire. Then apply the following complete layers and the specified remainder. Each sequence is listed in circuit execution order.\n\n- For $n=3$, repeat the layer $B_{0,1},B_{1,2}$ six times. The remainder is $C_{0,1}$ followed by a rotation on wire $0$. There are $d_3=28$ angles.\n- For $n=4$, repeat the layer $B_{0,1},B_{2,3},B_{1,2}$ nineteen times. The remainder is $B_{0,1}$. There are $d_4=120$ angles.\n- For $n=5$, repeat the layer $B_{0,1},B_{2,3},B_{1,2},B_{3,4}$ sixty-one times. The remainder is $B_{0,1}$, then $C_{2,3}$, then a rotation on wire $2$. There are $d_5=496$ angles.\n\nWrite $F_n(\\theta)$ for the resulting matrix with angle vector $\\theta\\in\\mathbb{R}^{d_n}$. The conjecture asserts that for every $n\\in\\{3,4,5\\}$ and every real $2^n\\times 2^n$ matrix $Q$ with $Q^{\\mathsf T}Q=I_{2^n}$ and $\\det Q=1$, there exists $\\theta\\in\\mathbb{R}^{d_n}$ such that $F_n(\\theta)=Q$.",
+          "title": "Universality of special orthogonal brick wall circuits",
+          "value": "The conjecture asks whether these fixed circuits can synthesize every special orthogonal matrix in the three stated dimensions with the rotation and controlled Z gate counts of the source."
+        },
+        "zh": {
+          "statement": "记 $B_{a,b}$ 为先施加 $C_{a,b}$、再分别在第 $a$ 和第 $b$ 根线上各施加一次旋转的砖块。每个电路先在每根线上各施加一次旋转，然后施加下列完整层及余层。各门按实际执行顺序列出。\n\n- 当 $n=3$ 时，将 $B_{0,1},B_{1,2}$ 组成的完整层重复六次。余层先施加 $C_{0,1}$，再在第 $0$ 根线上旋转。角度总数为 $d_3=28$。\n- 当 $n=4$ 时，将 $B_{0,1},B_{2,3},B_{1,2}$ 组成的完整层重复十九次。余层为 $B_{0,1}$。角度总数为 $d_4=120$。\n- 当 $n=5$ 时，将 $B_{0,1},B_{2,3},B_{1,2},B_{3,4}$ 组成的完整层重复六十一次。余层依次为 $B_{0,1}$、$C_{2,3}$，以及第 $2$ 根线上的一次旋转。角度总数为 $d_5=496$。\n\n记以 $\\theta\\in\\mathbb{R}^{d_n}$ 为角度向量所得的电路矩阵为 $F_n(\\theta)$。猜想断言，对每个 $n\\in\\{3,4,5\\}$ 和每个满足 $Q^{\\mathsf T}Q=I_{2^n}$ 及 $\\det Q=1$ 的 $2^n\\times 2^n$ 实矩阵 $Q$，都存在 $\\theta\\in\\mathbb{R}^{d_n}$ 使得 $F_n(\\theta)=Q$。",
+          "title": "实特殊正交砖墙电路的通用性",
+          "value": "猜想询问这三个固定电路能否用原文所列数量的旋转门和受控 Z 门，综合相应三个维数中的每一个实特殊正交矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Wierichs",
+          "Korbinian Kottmann",
+          "Nathan Killoran"
+        ],
+        "locator": "Section Two, page three, and Section Six, page nine. The exact circuits are specified in Appendix A, Table Three, page twelve.",
+        "path": "README.md",
+        "prior_credit": "David Wierichs, Korbinian Kottmann, and Nathan Killoran proposed the circuits and reported Jacobian rank tests and numerical compilation experiments in Appendix A.",
+        "revision": "e30076026937b62ca315d2b44c724bd94b0bd6d7",
+        "sha256": "5d63bf42863930691331142092123d579db2e21cab29f3c31c3cdc6ab1dc5763"
+      },
+      "state": "preparing",
+      "target_digest": "83cd9eda2a7c833e26a156481f87b4d100a14737d576a79359236bfeba5d39c6"
+    }
+  }
 }
