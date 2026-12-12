@@ -24,6 +24,30 @@
           "value": "猜想询问这三个固定电路能否用原文所列数量的旋转门和受控 Z 门，综合相应三个维数中的每一个实特殊正交矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "The wire numbering starts at zero. The remainders of the three- and five-qubit circuits stop after one rotation on the last pair, and the four-qubit remainder is one full brick. Every listed gate has an in-range wire index.",
+        "correspondence": {
+          "conclusion": "For each fixed template and each admitted matrix, some angle vector of the stipulated length yields exactly that matrix. The three instances occur as conjuncts of the frozen proposition.",
+          "correspondence": "The lookup cases define the entries of the two gates. The left fold applies the current gate to the accumulated matrix on the left, preserving circuit execution order for column vectors. The specific layer pairs, counts and remainders match the three columns of Table Three.",
+          "definitions": "Each computational basis index is a bit assignment to the wires. The single wire gate is the real Y rotation with a half-angle, and the controlled Z gate is diagonal with a minus sign on basis vectors whose two selected bits are both one. Each full brick applies this controlled gate before the two rotations.",
+          "hypotheses": "Each target is a real square matrix on the bit string basis. Its transpose times itself is the identity, and its determinant is one. The three gate sequences are fixed and each rotation takes a separate real angle.",
+          "reviewer": "site-review-K35YokqnhrOlyKO8f7Cag4WZ9qNo8jjbDgYrqnTl5h8",
+          "scope": "The frozen claim consists of the three special orthogonal instances given explicitly in Table Three. The paper discusses the unitary and symplectic families and a separate critical-value dimension conjecture at their own source locations.",
+          "source_statement": "Section Two on page three states the real brick wall universality conjecture. Section Six on page nine restates universality for each respective group, with numerical evidence for three, four, and five qubits. Appendix A, Table Three on page twelve fixes the three orthogonal circuit templates."
+        },
+        "dependencies": "The formulation imports Mathlib for real trigonometry, finite lists, and real matrices. It expands the two gate definitions explicitly. Periodic representatives of the angles realize the same circuit image as the real-angle lists.",
+        "domains": "All target entries and all rotation angles are real. The row and column index set consists of all bit strings on the given number of wires, so the three matrix sizes are eight, sixteen, and thirty-two.",
+        "evidence": {
+          "audit_sha256": "cbb6d417d2aadaf04a8807fff54d0a0300947e821dfa338a1d4deb4165d9e158",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d0eec0331e63217ae319a48aa72969081fff39d5660d3b41f49f15678a6992e"
+        },
+        "nonvacuity": "The identity matrix satisfies both target conditions at each size. The gate lists have exactly as many rotations as the required angle lengths, so the finite list supplies an angle for every occurrence.",
+        "preparer": "site-publication-e30076026937b62ca315d2b44c724bd94b0bd6d7",
+        "reviewer": "site-review-K35YokqnhrOlyKO8f7Cag4WZ9qNo8jjbDgYrqnTl5h8",
+        "source_sha256": "5d63bf42863930691331142092123d579db2e21cab29f3c31c3cdc6ab1dc5763",
+        "target_digest": "83cd9eda2a7c833e26a156481f87b4d100a14737d576a79359236bfeba5d39c6"
+      },
       "source": {
         "authors": [
           "David Wierichs",
@@ -36,7 +60,7 @@
         "revision": "e30076026937b62ca315d2b44c724bd94b0bd6d7",
         "sha256": "5d63bf42863930691331142092123d579db2e21cab29f3c31c3cdc6ab1dc5763"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "83cd9eda2a7c833e26a156481f87b4d100a14737d576a79359236bfeba5d39c6"
     }
   }
