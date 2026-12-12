@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Label the wires $0,\\ldots,n-1$ from top to bottom and index the computational basis by $n$-bit strings. A rotation on a wire acts on its bit by the real matrix\n$$R_Y(t)=\\begin{pmatrix}\\cos(t/2)&-\\sin(t/2)\\\\\\sin(t/2)&\\cos(t/2)\\end{pmatrix}$$\nand acts as the identity on the other bits. Each rotation occurrence has its own independent real angle. The controlled Z gate $C_{a,b}$ is diagonal in this basis and multiplies a basis vector by $-1$ exactly when both bits on wires $a,b$ are $1$, and by $1$ otherwise. Gates act on column vectors.",
+      "id": "y-rotation",
+      "lean_fragment": "  let rotation (n : ℕ) (wire : Fin n) (angle : ℝ) :\n      Matrix (Fin n → Bool) (Fin n → Bool) ℝ :=\n    fun row col =>\n      if ∀ other : Fin n, other ≠ wire → row other = col other then\n        if row wire = col wire then Real.cos (angle / 2)\n        else if col wire = true then -Real.sin (angle / 2) else Real.sin (angle / 2)\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and acts as the identity on the other bits. Each rotation occurrence has its own independent real angle. The controlled Z gate $C_{a,b}$ is diagonal in this basis and multiplies a basis vector by $-1$ exactly when both bits on wires $a,b$ are $1$, and by $1$ otherwise. Gates act on column vectors.",
+      "id": "controlled-z",
+      "lean_fragment": "  let controlledZ (n : ℕ) (first second : Fin n) :\n      Matrix (Fin n → Bool) (Fin n → Bool) ℝ :=\n    fun row col =>\n      if row = col then\n        if col first = true ∧ col second = true then -1 else 1\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_{a,b}$ be the brick obtained by applying $C_{a,b}$ and then a rotation on each of wires $a$ and $b$. In every circuit, first apply one rotation to each wire. Then apply the following complete layers and the specified remainder. Each sequence is listed in circuit execution order.",
+      "id": "brick-and-execution-order",
+      "lean_fragment": "    let initial : List (Sum (Fin n) (Fin n × Fin n)) :=\n      (List.finRange n).map Sum.inl\n    let layer : List (Sum (Fin n) (Fin n × Fin n)) :=\n      layerPairs.flatMap fun pair => [.inr pair, .inl pair.1, .inl pair.2]\n    let gates := initial ++ (List.replicate repetitions layer).flatten ++ remainder\n    ∀ target : Matrix (Fin n → Bool) (Fin n → Bool) ℝ,\n      target.transpose * target = 1 →\n      target.det = 1 →\n      ∃ angles : List ℝ, angles.length = parameterCount ∧\n        (gates.foldl\n          (fun (state : Matrix (Fin n → Bool) (Fin n → Bool) ℝ × List ℝ) gate =>\n            match gate with\n            | .inl wire =>\n              (rotation n wire (state.2.headD 0) * state.1, state.2.drop 1)\n            | .inr (first, second) =>\n              (controlledZ n first second * state.1, state.2))\n          (1, angles)).1 = target",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $n=3$, repeat the layer $B_{0,1},B_{1,2}$ six times. The remainder is $C_{0,1}$ followed by a rotation on wire $0$. There are $d_3=28$ angles.",
+      "id": "table-three-three-qubits",
+      "lean_fragment": "    reachesEveryTarget 3 6 28 [(0, 1), (1, 2)]\n      [.inr (0, 1), .inl 0] ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $n=4$, repeat the layer $B_{0,1},B_{2,3},B_{1,2}$ nineteen times. The remainder is $B_{0,1}$. There are $d_4=120$ angles.",
+      "id": "table-three-four-qubits",
+      "lean_fragment": "    reachesEveryTarget 4 19 120 [(0, 1), (2, 3), (1, 2)]\n      [.inr (0, 1), .inl 0, .inl 1] ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $n=5$, repeat the layer $B_{0,1},B_{2,3},B_{1,2},B_{3,4}$ sixty-one times. The remainder is $B_{0,1}$, then $C_{2,3}$, then a rotation on wire $2$. There are $d_5=496$ angles.",
+      "id": "table-three-five-qubits",
+      "lean_fragment": "    reachesEveryTarget 5 61 496 [(0, 1), (2, 3), (1, 2), (3, 4)]\n      [.inr (0, 1), .inl 0, .inl 1, .inr (2, 3), .inl 2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $F_n(\\theta)$ for the resulting matrix with angle vector $\\theta\\in\\mathbb{R}^{d_n}$. The conjecture asserts that for every $n\\in\\{3,4,5\\}$ and every real $2^n\\times 2^n$ matrix $Q$ with $Q^{\\mathsf T}Q=I_{2^n}$ and $\\det Q=1$, there exists $\\theta\\in\\mathbb{R}^{d_n}$ such that $F_n(\\theta)=Q$.",
+      "id": "special-orthogonal-targets",
+      "lean_fragment": "    ∀ target : Matrix (Fin n → Bool) (Fin n → Bool) ℝ,\n      target.transpose * target = 1 →\n      target.det = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $F_n(\\theta)$ for the resulting matrix with angle vector $\\theta\\in\\mathbb{R}^{d_n}$. The conjecture asserts that for every $n\\in\\{3,4,5\\}$ and every real $2^n\\times 2^n$ matrix $Q$ with $Q^{\\mathsf T}Q=I_{2^n}$ and $\\det Q=1$, there exists $\\theta\\in\\mathbb{R}^{d_n}$ such that $F_n(\\theta)=Q$.",
+      "id": "exact-surjectivity",
+      "lean_fragment": "    ∀ target : Matrix (Fin n → Bool) (Fin n → Bool) ℝ,\n      target.transpose * target = 1 →\n      target.det = 1 →\n      ∃ angles : List ℝ, angles.length = parameterCount ∧\n        (gates.foldl\n          (fun (state : Matrix (Fin n → Bool) (Fin n → Bool) ℝ × List ℝ) gate =>\n            match gate with\n            | .inl wire =>\n              (rotation n wire (state.2.headD 0) * state.1, state.2.drop 1)\n            | .inr (first, second) =>\n              (controlledZ n first second * state.1, state.2))\n          (1, angles)).1 = target\n  exact\n    reachesEveryTarget 3 6 28 [(0, 1), (1, 2)]\n      [.inr (0, 1), .inl 0] ∧\n    reachesEveryTarget 4 19 120 [(0, 1), (2, 3), (1, 2)]\n      [.inr (0, 1), .inl 0, .inl 1] ∧\n    reachesEveryTarget 5 61 496 [(0, 1), (2, 3), (1, 2), (3, 4)]\n      [.inr (0, 1), .inl 0, .inl 1, .inr (2, 3), .inl 2]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e30076026937b62ca315d2b44c724bd94b0bd6d7",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies all three gate sequences and gives each rotation an independent angle. For each template it asks for exact synthesis of every real orthogonal matrix whose determinant is one.",
+      "credit": "David Wierichs, Korbinian Kottmann, and Nathan Killoran proposed the circuits and their universality in November 2025. They reported numerical Jacobian rank tests and compilation experiments in the appendix on special orthogonal circuits.",
+      "motivation": "The conjecture asks whether fixed real brick wall circuits can exactly synthesize every special orthogonal matrix on three, four, or five qubits with the gate counts given in the paper.",
+      "statement": "Let $B_{a,b}$ be the brick obtained by applying $C_{a,b}$ and then a rotation on each of wires $a$ and $b$. In every circuit, first apply one rotation to each wire. Then apply the following complete layers and the specified remainder. Each sequence is listed in circuit execution order.\n\n- For $n=3$, repeat the layer $B_{0,1},B_{1,2}$ six times. The remainder is $C_{0,1}$ followed by a rotation on wire $0$. There are $d_3=28$ angles.\n- For $n=4$, repeat the layer $B_{0,1},B_{2,3},B_{1,2}$ nineteen times. The remainder is $B_{0,1}$. There are $d_4=120$ angles.\n- For $n=5$, repeat the layer $B_{0,1},B_{2,3},B_{1,2},B_{3,4}$ sixty-one times. The remainder is $B_{0,1}$, then $C_{2,3}$, then a rotation on wire $2$. There are $d_5=496$ angles.\n\nWrite $F_n(\\theta)$ for the resulting matrix with angle vector $\\theta\\in\\mathbb{R}^{d_n}$. The conjecture asserts that for every $n\\in\\{3,4,5\\}$ and every real $2^n\\times 2^n$ matrix $Q$ with $Q^{\\mathsf T}Q=I_{2^n}$ and $\\det Q=1$, there exists $\\theta\\in\\mathbb{R}^{d_n}$ such that $F_n(\\theta)=Q$.",
+      "title": "Universality of special orthogonal brick wall circuits"
+    },
+    "zh": {
+      "contribution": "形式化陈述逐门给出三个电路的固定顺序，并为每次旋转安排一个独立角度。对每个模板，目标是精确综合每一个行列式为一的实正交矩阵。",
+      "credit": "David Wierichs、Korbinian Kottmann 和 Nathan Killoran 于二〇二五年十一月提出这些电路及其通用性猜想，并在实特殊正交电路附录中报告了雅可比秩检验和数值编译实验。",
+      "motivation": "猜想询问，在采用论文所给门数的情况下，固定的实砖墙电路能否在三、四、五量子比特的每个规模上精确综合所有特殊正交矩阵。",
+      "statement": "记 $B_{a,b}$ 为先施加 $C_{a,b}$、再分别在第 $a$ 和第 $b$ 根线上各施加一次旋转的砖块。每个电路先在每根线上各施加一次旋转，然后施加下列完整层及余层。各门按实际执行顺序列出。\n\n- 当 $n=3$ 时，将 $B_{0,1},B_{1,2}$ 组成的完整层重复六次。余层先施加 $C_{0,1}$，再在第 $0$ 根线上旋转。角度总数为 $d_3=28$。\n- 当 $n=4$ 时，将 $B_{0,1},B_{2,3},B_{1,2}$ 组成的完整层重复十九次。余层为 $B_{0,1}$。角度总数为 $d_4=120$。\n- 当 $n=5$ 时，将 $B_{0,1},B_{2,3},B_{1,2},B_{3,4}$ 组成的完整层重复六十一次。余层依次为 $B_{0,1}$、$C_{2,3}$，以及第 $2$ 根线上的一次旋转。角度总数为 $d_5=496$。\n\n记以 $\\theta\\in\\mathbb{R}^{d_n}$ 为角度向量所得的电路矩阵为 $F_n(\\theta)$。猜想断言，对每个 $n\\in\\{3,4,5\\}$ 和每个满足 $Q^{\\mathsf T}Q=I_{2^n}$ 及 $\\det Q=1$ 的 $2^n\\times 2^n$ 实矩阵 $Q$，都存在 $\\theta\\in\\mathbb{R}^{d_n}$ 使得 $F_n(\\theta)=Q$。",
+      "title": "实特殊正交砖墙电路的通用性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-012756-8657-UniversalityOfSpecialOrthogonalBrickWallCircuits",
+  "review_scope": {
+    "boundary_cases": "The wire numbering starts at zero. The remainders of the three- and five-qubit circuits stop after one rotation on the last pair, and the four-qubit remainder is one full brick. Every listed gate has an in-range wire index.",
+    "correspondence": {
+      "conclusion": "For each fixed template and each admitted matrix, some angle vector of the stipulated length yields exactly that matrix. The three instances occur as conjuncts of the frozen proposition.",
+      "correspondence": "The lookup cases define the entries of the two gates. The left fold applies the current gate to the accumulated matrix on the left, preserving circuit execution order for column vectors. The specific layer pairs, counts and remainders match the three columns of Table Three.",
+      "definitions": "Each computational basis index is a bit assignment to the wires. The single wire gate is the real Y rotation with a half-angle, and the controlled Z gate is diagonal with a minus sign on basis vectors whose two selected bits are both one. Each full brick applies this controlled gate before the two rotations.",
+      "hypotheses": "Each target is a real square matrix on the bit string basis. Its transpose times itself is the identity, and its determinant is one. The three gate sequences are fixed and each rotation takes a separate real angle.",
+      "reviewer": "site-review-K35YokqnhrOlyKO8f7Cag4WZ9qNo8jjbDgYrqnTl5h8",
+      "scope": "The frozen claim consists of the three special orthogonal instances given explicitly in Table Three. The paper discusses the unitary and symplectic families and a separate critical-value dimension conjecture at their own source locations.",
+      "source_statement": "Section Two on page three states the real brick wall universality conjecture. Section Six on page nine restates universality for each respective group, with numerical evidence for three, four, and five qubits. Appendix A, Table Three on page twelve fixes the three orthogonal circuit templates."
+    },
+    "dependencies": "The formulation imports Mathlib for real trigonometry, finite lists, and real matrices. It expands the two gate definitions explicitly. Periodic representatives of the angles realize the same circuit image as the real-angle lists.",
+    "domains": "All target entries and all rotation angles are real. The row and column index set consists of all bit strings on the given number of wires, so the three matrix sizes are eight, sixteen, and thirty-two.",
+    "nonvacuity": "The identity matrix satisfies both target conditions at each size. The gate lists have exactly as many rotations as the required angle lengths, so the finite list supplies an angle for every occurrence.",
+    "preparer": "site-publication-e30076026937b62ca315d2b44c724bd94b0bd6d7",
+    "reviewer": "site-review-K35YokqnhrOlyKO8f7Cag4WZ9qNo8jjbDgYrqnTl5h8",
+    "source_sha256": "5d63bf42863930691331142092123d579db2e21cab29f3c31c3cdc6ab1dc5763",
+    "target_digest": "83cd9eda2a7c833e26a156481f87b4d100a14737d576a79359236bfeba5d39c6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Wierichs",
+      "Korbinian Kottmann",
+      "Nathan Killoran"
+    ],
+    "locator": "Section Two, page three, and Section Six, page nine. The exact circuits are specified in Appendix A, Table Three, page twelve.",
+    "path": "README.md",
+    "prior_credit": "David Wierichs, Korbinian Kottmann, and Nathan Killoran proposed the circuits and reported Jacobian rank tests and numerical compilation experiments in Appendix A.",
+    "revision": "e30076026937b62ca315d2b44c724bd94b0bd6d7",
+    "sha256": "5d63bf42863930691331142092123d579db2e21cab29f3c31c3cdc6ab1dc5763"
+  },
+  "source_digest": "5d63bf42863930691331142092123d579db2e21cab29f3c31c3cdc6ab1dc5763",
+  "sources": {
+    "README.md": {
+      "sha256": "5d63bf42863930691331142092123d579db2e21cab29f3c31c3cdc6ab1dc5763"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let rotation (n : ℕ) (wire : Fin n) (angle : ℝ) :\n      Matrix (Fin n → Bool) (Fin n → Bool) ℝ :=\n    fun row col =>\n      if ∀ other : Fin n, other ≠ wire → row other = col other then\n        if row wire = col wire then Real.cos (angle / 2)\n        else if col wire = true then -Real.sin (angle / 2) else Real.sin (angle / 2)\n      else 0\n  let controlledZ (n : ℕ) (first second : Fin n) :\n      Matrix (Fin n → Bool) (Fin n → Bool) ℝ :=\n    fun row col =>\n      if row = col then\n        if col first = true ∧ col second = true then -1 else 1\n      else 0\n  let reachesEveryTarget (n repetitions parameterCount : ℕ)\n      (layerPairs : List (Fin n × Fin n))\n      (remainder : List (Sum (Fin n) (Fin n × Fin n))) : Prop :=\n    let initial : List (Sum (Fin n) (Fin n × Fin n)) :=\n      (List.finRange n).map Sum.inl\n    let layer : List (Sum (Fin n) (Fin n × Fin n)) :=\n      layerPairs.flatMap fun pair => [.inr pair, .inl pair.1, .inl pair.2]\n    let gates := initial ++ (List.replicate repetitions layer).flatten ++ remainder\n    ∀ target : Matrix (Fin n → Bool) (Fin n → Bool) ℝ,\n      target.transpose * target = 1 →\n      target.det = 1 →\n      ∃ angles : List ℝ, angles.length = parameterCount ∧\n        (gates.foldl\n          (fun (state : Matrix (Fin n → Bool) (Fin n → Bool) ℝ × List ℝ) gate =>\n            match gate with\n            | .inl wire =>\n              (rotation n wire (state.2.headD 0) * state.1, state.2.drop 1)\n            | .inr (first, second) =>\n              (controlledZ n first second * state.1, state.2))\n          (1, angles)).1 = target\n  exact\n    reachesEveryTarget 3 6 28 [(0, 1), (1, 2)]\n      [.inr (0, 1), .inl 0] ∧\n    reachesEveryTarget 4 19 120 [(0, 1), (2, 3), (1, 2)]\n      [.inr (0, 1), .inl 0, .inl 1] ∧\n    reachesEveryTarget 5 61 496 [(0, 1), (2, 3), (1, 2), (3, 4)]\n      [.inr (0, 1), .inl 0, .inl 1, .inr (2, 3), .inl 2]\n",
+    "state": "preparing",
+    "target_digest": "83cd9eda2a7c833e26a156481f87b4d100a14737d576a79359236bfeba5d39c6"
+  },
+  "target_id": "proposition"
+}
